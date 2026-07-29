@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المتحف المصري الكبير - اختبار المعلومات العامة</title>
+<style>
+  :root{
+    --ink:#1b2430;
+    --paper:#f5f0e6;
+    --panel:#ffffff;
+    --gold:#c08a35;
+    --gold-dark:#96691f;
+    --deep:#2b3a24;
+    --deep2:#4a5d3a;
+    --good:#2e7d55;
+    --bad:#b3423a;
+    --line:#e6ddc6;
+    --radius:16px;
+  }
+  html[data-theme="dark"]{
+    --ink:#eef1f5;
+    --paper:#12181c;
+    --panel:#1b2329;
+    --gold:#e0ab52;
+    --gold-dark:#c98f34;
+    --deep:#9fb98d;
+    --deep2:#7fae8f;
+    --good:#5fd897;
+    --bad:#ef7268;
+    --line:#2c363d;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Tahoma","Segoe UI",Arial,sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(192,138,53,.10), transparent 40%),
+      radial-gradient(circle at 90% 90%, rgba(43,58,36,.12), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    line-height:1.7;
+    transition:.2s background,.2s color;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px;}
+  .brandbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 18px;border-radius:999px;
+    background:linear-gradient(90deg,var(--deep),var(--deep2));
+    color:#f6f3ea;font-size:13px;box-shadow:0 6px 18px rgba(43,58,36,.25);
+    flex-wrap:wrap;
+  }
+  .brandbar b{color:#f0d9a3;}
+  .theme-btn{
+    border:none;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:800;font-size:13px;
+    background:rgba(255,255,255,.15);color:#fff;
+  }
+  header.hero{text-align:center;margin:26px 0 18px;}
+  header.hero .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:1px;color:var(--gold-dark);
+    background:#fbf3e2;border:1px solid var(--line);padding:5px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  html[data-theme="dark"] header.hero .eyebrow{background:#241d10;}
+  header.hero h1{font-size:clamp(24px,5vw,38px);margin:0 0 8px;color:var(--deep);font-weight:800;}
+  header.hero p.sub{color:#6a7169;font-size:15px;margin:0;}
+  html[data-theme="dark"] header.hero p.sub{color:#aab2a3;}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:0 10px 26px rgba(43,58,36,.06);}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px;}
+  @media (max-width:720px){.grid{grid-template-columns:1fr;}}
+
+  .exam-card{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,var(--panel),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;cursor:pointer;transition:.18s transform,.18s box-shadow;text-align:right;
+  }
+  .exam-card:hover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(192,138,53,.18);}
+  .exam-card .num{position:absolute;left:-6px;top:-10px;font-size:60px;font-weight:900;color:rgba(192,138,53,.14);line-height:1;}
+  .exam-card h3{margin:0 0 6px;color:var(--deep);font-size:18px;}
+  .exam-card p{margin:0;color:#7a8177;font-size:13px;}
+  .exam-card .meta{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--gold-dark);}
+  .exam-card .meta span{background:#fbf3e2;border:1px solid var(--line);border-radius:999px;padding:3px 10px;}
+  html[data-theme="dark"] .exam-card .meta span{background:#241d10;}
+
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
+  .btn{appearance:none;border:none;cursor:pointer;font-family:inherit;font-size:14px;
+    padding:12px 18px;border-radius:12px;font-weight:700;transition:.15s transform,.15s box-shadow;
+    display:inline-flex;align-items:center;gap:8px;}
+  .btn:active{transform:scale(.97);}
+  .btn-gold{background:linear-gradient(90deg,var(--gold),var(--gold-dark));color:#fff;box-shadow:0 8px 18px rgba(192,138,53,.35);}
+  .btn-deep{background:linear-gradient(90deg,var(--deep),var(--deep2));color:#fff;box-shadow:0 8px 18px rgba(43,58,36,.3);}
+  .btn-wa{background:#1fa855;color:#fff;box-shadow:0 8px 18px rgba(31,168,85,.3);}
+  .btn-ghost{background:var(--panel);color:var(--deep);border:1px solid var(--line);}
+  .btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold-dark);}
+  .btn:hover{filter:brightness(1.05);}
+
+  footer.credit{text-align:center;margin-top:34px;color:#8a8f97;font-size:12.5px;}
+  footer.credit b{color:var(--deep);}
+
+  .hidden{display:none !important;}
+  .top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap;}
+  .pill{background:#fbf3e2;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--gold-dark);font-weight:700;}
+  html[data-theme="dark"] .pill{background:#241d10;}
+  .timer{min-width:58px;text-align:center;font-weight:900;font-size:16px;border-radius:999px;
+    padding:6px 14px;background:var(--deep);color:#fff;transition:.2s background;}
+  .timer.warn{background:var(--bad);}
+  .progress-track{height:8px;background:#efe9d8;border-radius:999px;overflow:hidden;margin-bottom:18px;}
+  html[data-theme="dark"] .progress-track{background:#2a332d;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-dark));width:0%;transition:width .25s;}
+
+  .qbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;}
+  .qbox h2{font-size:19px;line-height:1.8;margin:0 0 4px;color:var(--deep);}
+  .qnum{color:var(--gold-dark);font-weight:800;font-size:13px;margin-bottom:8px;display:block;}
+
+  .options{display:grid;gap:10px;margin-top:16px;}
+  .opt{border:2px solid var(--line);border-radius:12px;padding:13px 16px;text-align:right;
+    cursor:pointer;background:var(--panel);font-size:15px;font-weight:600;color:var(--ink);transition:.15s all;}
+  .opt:hover{border-color:var(--gold);}
+  .opt.selected{border-color:var(--deep);background:rgba(74,93,58,.08);}
+  .opt.correct{border-color:var(--good);background:rgba(46,125,85,.12);color:var(--good);}
+  .opt.wrong{border-color:var(--bad);background:rgba(179,66,58,.12);color:var(--bad);}
+  .opt.disabled{cursor:default;}
+
+  .explain{margin-top:14px;background:#fbf3e2;border:1px dashed var(--gold);border-radius:12px;
+    padding:14px 16px;font-size:13.5px;color:#5a4a25;display:none;white-space:pre-line;line-height:1.9;}
+  html[data-theme="dark"] .explain{background:#241d10;color:#e8d9b6;}
+  .explain.show{display:block;}
+
+  .qactions{display:flex;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap;}
+
+  .score-hero{text-align:center;padding:26px 10px;border-radius:16px;
+    background:var(--panel);border:1px solid var(--line);margin-bottom:20px;}
+  .score-num{font-size:52px;font-weight:900;color:var(--deep);}
+  .score-sub{color:#7a8177;font-size:14px;}
+  .review-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--panel);}
+  .review-item .tag{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;display:inline-block;margin-bottom:6px;}
+  .review-item .tag.ok{background:rgba(46,125,85,.15);color:var(--good);}
+  .review-item .tag.no{background:rgba(179,66,58,.15);color:var(--bad);}
+  .review-item .qa-line{font-size:13.5px;color:#6b7269;margin-top:4px;}
+  html[data-theme="dark"] .review-item .qa-line{color:#b7bdb1;}
+  .review-item .rexp{white-space:pre-line;font-size:13px;color:#5a4a25;background:#fbf3e2;border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.8;}
+  html[data-theme="dark"] .review-item .rexp{background:#241d10;color:#e8d9b6;}
+
+  .welcome-msg{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:20px;
+    color:#4a5145;font-size:14.5px;}
+  html[data-theme="dark"] .welcome-msg{color:#c7ccc1;}
+  .welcome-msg b{color:var(--deep);}
+
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;
+    display:flex;align-items:center;justify-content:center;padding:16px;
+  }
+  .modal-box{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.25);
+  }
+  .modal-box p{margin:0 0 18px;color:var(--ink);font-size:15px;line-height:1.7;}
+  .modal-actions{display:flex;gap:10px;justify-content:center;}
+  .password-input{
+    width:100%;padding:12px 14px;border-radius:10px;border:2px solid var(--line);
+    background:var(--paper);color:var(--ink);font-size:16px;text-align:center;
+    margin-bottom:8px;font-family:inherit;letter-spacing:3px;
+  }
+  .password-input:focus{outline:none;border-color:var(--gold);}
+  .password-error{color:var(--bad);font-size:13px;margin-bottom:12px;display:none;}
+  .password-error.show{display:block;}
+
+  .trial-box{
+    text-align:center;background:var(--panel);border:2px solid var(--gold);border-radius:18px;
+    padding:18px 16px;margin-bottom:20px;box-shadow:0 10px 24px rgba(192,138,53,.15);
+  }
+  .trial-box-label{font-size:14px;font-weight:800;color:var(--gold-dark);margin-bottom:6px;}
+  .trial-box-num{
+    font-size:56px;font-weight:900;color:var(--deep);line-height:1;font-variant-numeric:tabular-nums;
+    transition:.2s color;
+  }
+  .trial-box-num.urgent{color:var(--bad);animation:pulseTrial 1s infinite;}
+  .trial-box.locked{border-color:var(--bad);}
+  .trial-box.unlocked{border-color:var(--good);}
+  .trial-box-sub{font-size:12.5px;color:#7a8177;margin-top:6px;}
+  @keyframes pulseTrial{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brandbar">
+    <span>🏛️ صفحة <b>ببساطة</b></span>
+    <span>إعداد: <b>مستر محمد سيد</b> &amp; <b>مس نورهان إبراهيم</b></span>
+    <button class="theme-btn" onclick="toggleTheme()">🌗 الإضاءة</button>
+  </div>
+
+  <div id="screen-home">
+    <header class="hero">
+      <span class="eyebrow">تسريبات المعلومات العامة 2026</span>
+      <h1>المتحف المصري الكبير — اختبار شامل</h1>
+      <p class="sub">أهلاً بكل السادة المعلمين والمعلمات 🌿 اختبار شامل لكل أسئلة الملف، مقسّم على 3 محاكيات إلكترونية، كل سؤال زمنه 30 ثانية، مع شرح تفصيلي لكل سؤال.</p>
+    </header>
+
+    <div class="welcome-msg">
+      👋 <b>أهلاً بحضراتكم</b> في اختبار المعلومات العامة الخاص بـ "المتحف المصري الكبير"، مأخوذ بالكامل من ملف التسريبات، مقسّم على 3 محاكيات إلكترونية مع تصحيح تلقائي وشرح تفصيلي لكل سؤال فور الإجابة عليه. بالتوفيق للجميع 💛
+      <br><br>
+      إعداد: <b>مستر محمد سيد</b> و<b>مس نورهان إبراهيم</b> — صفحة <b>ببساطة</b>
+    </div>
+
+    <div class="trial-box" id="trial-box">
+      <div class="trial-box-label" id="trial-label">⏳ الفترة التجريبية المجانية</div>
+      <div class="trial-box-num" id="trial-num">30</div>
+      <div class="trial-box-sub" id="trial-sub">ثانية متبقية قبل طلب كلمة السر</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--deep);">اختر الاختبار الذي تريد بدأه</h3>
+      <div class="grid" id="exam-grid"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-wa" onclick="openWhats('sub')">🔑 تواصل واتساب للحصول على كلمة السر والاشتراك في المعسكر (100ج لكل المحاور)</button>
+      <button class="btn btn-ghost" onclick="openWhats()">💬 تواصل عام على الواتس</button>
+    </div>
+
+    <footer class="credit">
+      إعداد وتجهيز الاختبار: <b>مستر محمد سيد</b> و<b>مس نورهان إبراهيم</b> — صفحة <b>ببساطة</b>.
+    </footer>
+  </div>
+
+  <div id="screen-exam" class="hidden">
+    <div class="top-row">
+      <button class="btn btn-ghost" onclick="goHome(true)">🏠 الصفحة الرئيسية</button>
+      <span class="pill" id="exam-title-pill"></span>
+      <span class="timer" id="timer">30</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div class="qbox">
+      <span class="qnum" id="qnum"></span>
+      <h2 id="qtext"></h2>
+      <div class="options" id="options"></div>
+      <div class="explain" id="explain"></div>
+      <div class="qactions">
+        <button class="btn btn-outline" id="explain-btn" onclick="toggleExplain()">💡 شرح تفصيلي</button>
+        <button class="btn btn-deep" id="next-btn" onclick="nextQuestion()" disabled>التالي ⬅</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-result" class="hidden">
+    <div class="top-row">
+      <button class="btn btn-ghost" onclick="goHome(true)">🏠 الصفحة الرئيسية</button>
+      <span class="pill" id="result-title-pill"></span>
+    </div>
+    <div class="score-hero">
+      <div class="score-num" id="score-num">0 / 0</div>
+      <div class="score-sub" id="score-sub"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--deep);">مراجعة الإجابات والشرح التفصيلي</h3>
+      <div id="review-list"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-gold" onclick="goHome(true)">🏠 العودة للصفحة الرئيسية</button>
+      <button class="btn btn-wa" onclick="openWhats()">💬 تواصل معنا على الواتس</button>
+    </div>
+  </div>
+
+  <div id="confirm-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <p>هل تريد الخروج من الاختبار الحالي؟ سيتم فقدان تقدمك.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="hideConfirmModal()">إلغاء</button>
+        <button class="btn btn-deep" onclick="reallyGoHome()">تأكيد الخروج</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="password-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <p>🔒 انتهت الفترة التجريبية المجانية (30 ثانية).<br>من فضلك أدخل كلمة السر لبدء الاختبار:</p>
+      <input type="password" id="password-input" class="password-input" placeholder="كلمة السر" onkeydown="if(event.key==='Enter'){submitPassword();}">
+      <div id="password-error" class="password-error">كلمة السر غير صحيحة، حاول مرة أخرى.</div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="hidePasswordModal()">إلغاء</button>
+        <button class="btn btn-deep" onclick="submitPassword()">دخول ✅</button>
+      </div>
+      <button class="btn btn-wa" style="width:100%;justify-content:center;margin-top:12px;" onclick="openWhats('sub')">🔑 مش عندك كلمة السر؟ تواصل واتساب للاشتراك (100ج لكل المحاور)</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ============ الإضاءة (فاتح / داكن) ============ */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  try{ localStorage.setItem('gem-theme', t); }catch(e){}
+}
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(cur);
+}
+(function initTheme(){
+  let saved = 'light';
+  try{ saved = localStorage.getItem('gem-theme') || 'light'; }catch(e){}
+  applyTheme(saved);
+})();
+
+/* ============ التواصل عبر واتساب ============ */
+const WHATS_NUMBER = "201505191893";
+function openWhats(kind){
+  const msg = kind === 'sub'
+    ? "مرحباً، أرغب في الحصول على كلمة السر والاشتراك في المعسكر بقيمة 100 جنيه لجميع المحاور."
+    : "مرحباً، أرغب في الاستفسار عن اختبار المتحف المصري الكبير.";
+  window.open("https://wa.me/"+WHATS_NUMBER+"?text="+encodeURIComponent(msg), "_blank");
+}
+
+/* ============ الفترة التجريبية المجانية + كلمة السر ============ */
+const TRIAL_SECONDS = 30;
+const APP_PASSWORD = "55555";
+const pageLoadTime = Date.now();
+let unlocked = false;
+try{ unlocked = localStorage.getItem('gem-unlocked') === '1'; }catch(e){}
+let pendingExamIndex = null;
+
+function trialElapsed(){ return (Date.now() - pageLoadTime) / 1000; }
+function trialActive(){ return trialElapsed() <= TRIAL_SECONDS; }
+
+function attemptStartExam(idx){
+  if(unlocked || trialActive()){
+    startExam(idx);
+  } else {
+    pendingExamIndex = idx;
+    showPasswordModal();
+  }
+}
+
+function showPasswordModal(){
+  const err = document.getElementById('password-error');
+  const inp = document.getElementById('password-input');
+  err.classList.remove('show');
+  inp.value = '';
+  document.getElementById('password-modal').classList.remove('hidden');
+  setTimeout(()=>inp.focus(), 60);
+}
+function hidePasswordModal(){
+  document.getElementById('password-modal').classList.add('hidden');
+  pendingExamIndex = null;
+}
+function submitPassword(){
+  const val = document.getElementById('password-input').value.trim();
+  if(val === APP_PASSWORD){
+    unlocked = true;
+    try{ localStorage.setItem('gem-unlocked','1'); }catch(e){}
+    hidePasswordModal();
+    updateTrialPill();
+    if(pendingExamIndex !== null){
+      const idx = pendingExamIndex;
+      pendingExamIndex = null;
+      startExam(idx);
+    }
+  } else {
+    document.getElementById('password-error').classList.add('show');
+  }
+}
+
+function updateTrialPill(){
+  const box = document.getElementById('trial-box');
+  const num = document.getElementById('trial-num');
+  const label = document.getElementById('trial-label');
+  const sub = document.getElementById('trial-sub');
+  if(!box) return;
+
+  if(unlocked){
+    box.classList.remove('locked');
+    box.classList.add('unlocked');
+    num.classList.remove('urgent');
+    label.textContent = '✅ تم فتح جميع الاختبارات بالكامل';
+    num.textContent = '∞';
+    sub.textContent = 'يمكنك بدء أي اختبار بدون قيود';
+    return;
+  }
+
+  const remaining = Math.max(0, Math.ceil(TRIAL_SECONDS - trialElapsed()));
+  if(remaining > 0){
+    box.classList.remove('locked','unlocked');
+    label.textContent = '⏳ الفترة التجريبية المجانية';
+    num.textContent = remaining;
+    sub.textContent = 'ثانية متبقية قبل طلب كلمة السر';
+    num.classList.toggle('urgent', remaining <= 10);
+  } else {
+    box.classList.add('locked');
+    box.classList.remove('unlocked');
+    num.classList.remove('urgent');
+    label.textContent = '🔒 انتهت الفترة التجريبية';
+    num.textContent = '0';
+    sub.textContent = 'أدخل كلمة السر لبدء أي اختبار';
+  }
+}
+setInterval(updateTrialPill, 500);
+updateTrialPill();
+
+/* ============ بنك الأسئلة (95 سؤال بعد حذف الأسئلة المكررة) ============ */
+/* kind: 'yesno' | 'numeric' | 'text' — short: نص الاختيار — exp: شرح تفصيلي */
+const BANK = [
+{q:"أين يقع المتحف المصري الكبير؟",kind:"numeric",short:"هضبة الأهرامات بالجيزة (على بعد حوالي 2 كم من أهرامات الجيزة).",exp:"الإجابة الصحيحة بالتفصيل:\nهضبة الأهرامات بالجيزة (على بعد حوالي 2 كم من أهرامات الجيزة)."},
+{q:"على ماذا يطل المتحف المصري الكبير؟",kind:"text",short:"أهرامات الجيزة.",exp:"الإجابة الصحيحة بالتفصيل:\nأهرامات الجيزة."},
+{q:"ما الطريق الذي يقع عليه المتحف المصري الكبير؟",kind:"text",short:"طريق القاهرة - الفيوم بالقرب من طريق القاهرة - الإسكندرية الصحراوي ومنطقة الأهرامات.",exp:"الإجابة الصحيحة بالتفصيل:\nطريق القاهرة - الفيوم بالقرب من طريق القاهرة - الإسكندرية الصحراوي ومنطقة الأهرامات."},
+{q:"ما المساحة الإجمالية لموقع المتحف المصري الكبير؟",kind:"numeric",short:"حوالي 500 ألف متر مربع (ما يعادل 111 فدانا).",exp:"الإجابة الصحيحة بالتفصيل:\nحوالي 500 ألف متر مربع (ما يعادل 111 فدانا)."},
+{q:"ما الاختصار العالمي للمتحف المصري الكبير؟",kind:"text",short:"GEM",exp:"الإجابة الصحيحة بالتفصيل:\nGEM"},
+{q:"إلى ماذا يرمز الاختصار GEM؟",kind:"text",short:"Grand Egyptian Museum (المتحف المصري الكبير).",exp:"الإجابة الصحيحة بالتفصيل:\nGrand Egyptian Museum (المتحف المصري الكبير)."},
+{q:"ما الجهة الحكومية التي يتبع لها المتحف المصري الكبير؟",kind:"text",short:"وزارة السياحة والآثار.",exp:"الإجابة الصحيحة بالتفصيل:\nوزارة السياحة والآثار."},
+{q:"ما هي الشركة المنفذة للمتحف المصري الكبير؟",kind:"text",short:"تحالف أوراسكوم لإلنشاءات و BESIX البلجيكية.",exp:"الإجابة الصحيحة بالتفصيل:\nتحالف أوراسكوم لإلنشاءات و BESIX البلجيكية."},
+{q:"من هو المكتب الفائز بالمسابقة الدولية لتصميم المتحف؟",kind:"text",short:"مكتب Heneghan Peng Architects.",exp:"الإجابة الصحيحة بالتفصيل:\nمكتب Heneghan Peng Architects."},
+{q:"ممن استوحي تصميم واجهة المتحف المصري الكبير؟",kind:"text",short:"من أهرامات الجيزة (على شكل مثلثات).",exp:"الإجابة الصحيحة بالتفصيل:\nمن أهرامات الجيزة (على شكل مثلثات)."},
+{q:"ما الذي يميز المتحف المصري الكبير عالميا؟",kind:"text",short:"يعد أكبر متحف أثري في العالم مخصص لحضارة واحدة وهي الحضارة المصرية القديمة.",exp:"الإجابة الصحيحة بالتفصيل:\nيعد أكبر متحف أثري في العالم مخصص لحضارة واحدة وهي الحضارة المصرية القديمة."},
+{q:"كم يبلغ عدد القطع الأثرية التي يضمها المتحف المصري الكبير؟",kind:"numeric",short:"أكثر من 100 ألف قطعة أثرية (ما بين 100 ألف إلى 120 ألف قطعة).",exp:"الإجابة الصحيحة بالتفصيل:\nأكثر من 100 ألف قطعة أثرية (ما بين 100 ألف إلى 120 ألف قطعة)."},
+{q:"من هو الملك الذي يضم المتحف أكبر وأكمل مجموعة آثار له؟",kind:"numeric",short:"الملك توت عنخ آمون (أكثر من 5000 قطعة معروضة كاملة ألول مرة في مكان واحد).",exp:"الإجابة الصحيحة بالتفصيل:\nالملك توت عنخ آمون (أكثر من 5000 قطعة معروضة كاملة ألول مرة في مكان واحد)."},
+{q:"ما هو أول تمثال يستقبل الزائر في البهو العظيم للمتحف؟",kind:"text",short:"تمثال الملك رمسيس الثاني العمالق.",exp:"الإجابة الصحيحة بالتفصيل:\nتمثال الملك رمسيس الثاني العمالق."},
+{q:"مما صنع تمثال رمسيس الثاني الموجود بالمتحف؟",kind:"text",short:"من الجرانيت الوردي.",exp:"الإجابة الصحيحة بالتفصيل:\nمن الجرانيت الوردي."},
+{q:"كم يبلغ ارتفاع تمثال رمسيس الثاني في البهو العظيم؟",kind:"numeric",short:"حوالي 11 مترا.",exp:"الإجابة الصحيحة بالتفصيل:\nحوالي 11 مترا."},
+{q:"كم يبلغ وزن تمثال رمسيس الثاني بالمتحف؟",kind:"numeric",short:"حوالي 83 طنا.",exp:"الإجابة الصحيحة بالتفصيل:\nحوالي 83 طنا."},
+{q:"ما هي أهمية المسلة المعلقة بالمتحف؟",kind:"text",short:"تعد أول مسلة معلقة في العالم حيث تمكن الزائر من رؤية قاعدتها ألول مرة.",exp:"الإجابة الصحيحة بالتفصيل:\nتعد أول مسلة معلقة في العالم حيث تمكن الزائر من رؤية قاعدتها ألول مرة."},
+{q:"ألي ملوك مصر القديمة تخص المسلة المعلقة؟",kind:"text",short:"الملك سنوسرت الأول.",exp:"الإجابة الصحيحة بالتفصيل:\nالملك سنوسرت الأول."},
+{q:"ما الذي يضمه السلم العظيم (الدرج العظيم) بالمتحف؟",kind:"numeric",short:"مجموعة ضخمة تضم أكثر من 60 إلى 81 قطعة أثرية للملوك والآلهة عبر العصور المختلفة.",exp:"الإجابة الصحيحة بالتفصيل:\nمجموعة ضخمة تضم أكثر من 60 إلى 81 قطعة أثرية للملوك والآلهة عبر العصور المختلفة."},
+{q:"كم يعادل ارتفاع الدرج العظيم بالمتحف؟",kind:"numeric",short:"يعادل ارتفاع 6 طوابق ويطل على أهرامات الجيزة.",exp:"الإجابة الصحيحة بالتفصيل:\nيعادل ارتفاع 6 طوابق ويطل على أهرامات الجيزة."},
+{q:"ما هي المراكب الملكية الشهيرة الملحق لها متحف خاص داخل المتحف المصري الكبير؟",kind:"text",short:"مراكب الملك خوفو (مركب الشمس).",exp:"الإجابة الصحيحة بالتفصيل:\nمراكب الملك خوفو (مركب الشمس)."},
+{q:"كم عدد قاعات العرض الرئيسية بالمتحف؟",kind:"numeric",short:"12 قاعة عرض رئيسية.",exp:"الإجابة الصحيحة بالتفصيل:\n12 قاعة عرض رئيسية."},
+{q:"كيف تم ترتيب وتصميم قاعات العرض داخل المتحف؟",kind:"text",short:"وفق التسلسل الزمني للحضارة المصرية القديمة.",exp:"الإجابة الصحيحة بالتفصيل:\nوفق التسلسل الزمني للحضارة المصرية القديمة."},
+{q:"ما هو الهدف الرئيسي من إنشاء المتحف المصري الكبير؟",kind:"text",short:"حفظ وعرض التراث المصري القديم بأسلوب حديث، وتنشيط السياحة والثقافة.",exp:"الإجابة الصحيحة بالتفصيل:\nحفظ وعرض التراث المصري القديم بأسلوب حديث، وتنشيط السياحة والثقافة."},
+{q:"ما الشهادة الدولية التي حصل عليها المتحف للمباني الخضراء والبيئة؟",kind:"text",short:"شهادة LEED لالستدامة البيئية والمباني الخضراء.",exp:"الإجابة الصحيحة بالتفصيل:\nشهادة LEED لالستدامة البيئية والمباني الخضراء."},
+{q:"ما الذي يضمه مركز الترميم بالمتحف؟",kind:"text",short:"معامل متخصصة في صيانة وترميم جميع أنواع الآثار، وهو من أكبر وأحدث مراكز الترميم بالشرق الأوسط.",exp:"الإجابة الصحيحة بالتفصيل:\nمعامل متخصصة في صيانة وترميم جميع أنواع الآثار، وهو من أكبر وأحدث مراكز الترميم بالشرق الأوسط."},
+{q:"ما هي أبرز المرافق والخدمات المتاحة داخل المتحف؟",kind:"text",short:"متحف لألطفال، مركز تعليمي، مركز مؤتمرات دولي، مكتبة متخصصة، منطقة تجارية ومطاعم، معامل ترميم، وخدمات ذوي الهمم.",exp:"الإجابة الصحيحة بالتفصيل:\nمتحف لألطفال، مركز تعليمي، مركز مؤتمرات دولي، مكتبة متخصصة، منطقة تجارية ومطاعم، معامل ترميم، وخدمات ذوي الهمم."},
+{q:"ما التكنولوجيا المستخدمة في عرض القطع الأثرية بالمتحف؟",kind:"text",short:"تقنيات رقمية حديثة، شاشات تفاعلية، ووسائط عرض متطورة مع إرشاد رقمي.",exp:"الإجابة الصحيحة بالتفصيل:\nتقنيات رقمية حديثة، شاشات تفاعلية، ووسائط عرض متطورة مع إرشاد رقمي."},
+{q:"ما الهدف من إنشاء مركز المؤتمرات بالمتحف؟",kind:"text",short:"استضافة المؤتمرات، الندوات، والفعاليات الثقافية والعلمية الدولية ونشر الوعي الأثري.",exp:"الإجابة الصحيحة بالتفصيل:\nاستضافة المؤتمرات، الندوات، والفعاليات الثقافية والعلمية الدولية ونشر الوعي الأثري."},
+{q:"ما الفئات التي يستهدفها المتحف بالخدمات والندوات والورش؟",kind:"text",short:"الباحثون، الطالب، ذوو الهمم، الأطفال، والمهتمون بالآثار والزائرون من كل دول العالم.",exp:"الإجابة الصحيحة بالتفصيل:\nالباحثون، الطالب، ذوو الهمم، الأطفال، والمهتمون بالآثار والزائرون من كل دول العالم."},
+{q:"كيف يساهم المتحف في تحقيق رؤية مصر؟",kind:"numeric",short:"يساهم في تحقيق أهداف رؤية مصر 2030 من خالل التنمية الثقافية والسياحية المستدامة وزيادة مدة إقامة السائح.",exp:"الإجابة الصحيحة بالتفصيل:\nيساهم في تحقيق أهداف رؤية مصر 2030 من خالل التنمية الثقافية والسياحية المستدامة وزيادة مدة إقامة السائح."},
+{q:"في أي عام بدأت فكرة ومفهوم مشروع المتحف المصري الكبير؟",kind:"numeric",short:"عام .1992",exp:"الإجابة الصحيحة بالتفصيل:\nعام .1992"},
+{q:"في أي عام تم وضع حجر الأساس للمتحف المصري الكبير؟",kind:"numeric",short:"عام .2002",exp:"الإجابة الصحيحة بالتفصيل:\nعام .2002"},
+{q:"في أي عام تم نقل تمثال رمسيس الثاني إلى موقع المتحف بالجيزة؟",kind:"numeric",short:"عام .2006",exp:"الإجابة الصحيحة بالتفصيل:\nعام .2006"},
+{q:"في أي عام تم افتتاح مركز الترميم بالكامل؟",kind:"numeric",short:"عام .2010",exp:"الإجابة الصحيحة بالتفصيل:\nعام .2010"},
+{q:"ما الغرض من الافتتاح والتشغيل التجريبي للمتحف؟",kind:"text",short:"اختبار جاهزية المتحف واستقبال الزائرين تدريجيا.",exp:"الإجابة الصحيحة بالتفصيل:\nاختبار جاهزية المتحف واستقبال الزائرين تدريجيا."},
+{q:"هل يقع المتحف المصري الكبير في محافظة الأقصر أو الإسكندرية؟",kind:"yesno",short:"خطأ",exp:"الإجابة الصحيحة بالتفصيل:\nخطأ، يقع في محافظة الجيزة بالقرب من الأهرامات."},
+{q:"هل يقتصر دور المتحف على عرض الآثار فقط؟",kind:"yesno",short:"خطأ",exp:"الإجابة الصحيحة بالتفصيل:\nخطأ، يمتد دوره للبحث العلمي، التعليم، الترميم، ونشر الوعي الثقافي."},
+{q:"هل يقدم المتحف خدمات مجهزة لذوي الهمم؟",kind:"yesno",short:"صح",exp:"الإجابة الصحيحة بالتفصيل:\nصح، يوفر ممرات ووسائل إرشادية مخصصة."},
+{q:"هل يعرض المتحف جميع مقتنيات الملك توت عنخ آمون كاملة ألول مرة؟",kind:"yesno",short:"صح",exp:"الإجابة الصحيحة بالتفصيل:\nصح."},
+{q:"هل تمثال أبو الهول هو أول ما يستقبل الزائر في البهو العظيم؟",kind:"yesno",short:"خطأ",exp:"الإجابة الصحيحة بالتفصيل:\nخطأ، تمثال الملك رمسيس الثاني هو أول ما يستقبل الزوار."},
+{q:"هل صممت واجهة المتحف على الطراز الروماني؟",kind:"yesno",short:"خطأ",exp:"الإجابة الصحيحة بالتفصيل:\nخطأ، صممت بواجهة مستوحاة من أهرامات الجيزة."},
+{q:"هل حصل المتحف على شهادة LEED لالستدامة والمباني الخضراء؟",kind:"yesno",short:"صح",exp:"الإجابة الصحيحة بالتفصيل:\nصح."},
+{q:"هل يضم المتحف مكتبة علمية متخصصة في علم المصريات؟",kind:"yesno",short:"صح",exp:"الإجابة الصحيحة بالتفصيل:\nصح."},
+{q:"هل يقع المتحف على ضفاف نهر النيل مباشرة؟",kind:"yesno",short:"خطأ",exp:"الإجابة الصحيحة بالتفصيل:\nخطأ، يقع في منطقة هضبة الأهرامات بالجيزة."},
+{q:"كم يبلغ عدد التماثيل والقطع الأثرية المعروضة على الدرج العظيم؟",kind:"numeric",short:"أكثر من 60 إلى 81 قطعة أثرية ضخمة.",exp:"الإجابة الصحيحة بالتفصيل:\nأكثر من 60 إلى 81 قطعة أثرية ضخمة."},
+{q:"ما الميزة الخاصة لقاعة عرض كنوز توت عنخ آمون؟",kind:"text",short:"تعرض كافة مقتنياته ألول مرة كاملة وفي مكان واحد.",exp:"الإجابة الصحيحة بالتفصيل:\nتعرض كافة مقتنياته ألول مرة كاملة وفي مكان واحد."},
+{q:"ما هو أكبر مشروع أثري وثقافي مخصص لحضارة واحدة في العالم؟",kind:"text",short:"المتحف المصري الكبير.",exp:"الإجابة الصحيحة بالتفصيل:\nالمتحف المصري الكبير، حيث يعد أكبر متحف أثري في العالم مخصص لحضارة واحدة وهي الحضارة المصرية القديمة."},
+{q:"هل توجد منطقة تجارية وخدمية داخل نطاق المتحف المصري الكبير؟",kind:"yesno",short:"نعم",exp:"الإجابة الصحيحة بالتفصيل:\nنعم، تضم مطاعم، كافيتريات، ومتاجر للهدايا التذكارية."},
+{q:"ما الغرض من قاعة المراكب الملكية داخل المتحف؟",kind:"text",short:"عرض مراكب الملك خوفو (مركب الشمس) والحفاظ عليها.",exp:"الإجابة الصحيحة بالتفصيل:\nعرض مراكب الملك خوفو (مركب الشمس) والحفاظ عليها."},
+{q:"هل يعتمد المتحف على أنظمة ذكية إلدارة الطاقة وترشيد المياه؟",kind:"yesno",short:"نعم",exp:"الإجابة الصحيحة بالتفصيل:\nنعم، للحصول على شهادة LEED لالستدامة البيئية."},
+{q:"ما هو الهدف الأسمى من إقامة الندوات وورش العمل الأثرية بمركز المؤتمرات بالمتحف؟",kind:"text",short:"تدريب المتخصصين، نقل الخبرات في مجال الترميم والآثار، ونشر الوعي المجتمعي.",exp:"الإجابة الصحيحة بالتفصيل:\nتدريب المتخصصين، نقل الخبرات في مجال الترميم والآثار، ونشر الوعي المجتمعي."},
+{q:"هل يضم المتحف مخازن أثرية مؤمنة؟",kind:"yesno",short:"نعم",exp:"الإجابة الصحيحة بالتفصيل:\nنعم، وفق أحدث المعايير العالمية لحفظ الآثار."},
+{q:"هل يعتبر المتحف المصري الكبير جزءا من رؤية مصر لتطوير منطقتي القاهرة والجيزة كوجهة ثقافية عالمية؟",kind:"yesno",short:"نعم",exp:"الإجابة الصحيحة بالتفصيل:\nنعم، يساهم في تحقيق أهداف رؤية مصر .2030"},
+{q:"هل يسمح ببيع القطع الأثرية أو تصديرها من المتحف؟",kind:"yesno",short:"خطأ",exp:"الإجابة الصحيحة بالتفصيل:\nخطأ، يمنع ذلك تماما ودوره حفظ وترميم وتوعية وتنشيط السياحة."},
+{q:"ما أسلوب الإرشاد المستعمل للزائرين للتعرف على الآثار؟",kind:"text",short:"الإرشاد الرقمي باستخدام الشاشات التفاعلية والوسائط الحديثة.",exp:"الإجابة الصحيحة بالتفصيل:\nالإرشاد الرقمي باستخدام الشاشات التفاعلية والوسائط الحديثة."},
+{q:"هل يقتصر العرض بالمتحف على الآثار فقط أم يشمل الترفيه والتعليم؟",kind:"text",short:"يشمل مجالات متكاملة (ترفيهي، تعليمي، وثقافي).",exp:"الإجابة الصحيحة بالتفصيل:\nيشمل مجالات متكاملة (ترفيهي، تعليمي، وثقافي)."},
+{q:"ما الغرض الرئيسي من إقامة الورش والندوات بمركز المؤتمرات بالمتحف؟",kind:"text",short:"تدريب المتخصصين، نقل الخبرات في مجال الترميم والآثار، ونشر الوعي الثقافي.",exp:"الإجابة الصحيحة بالتفصيل:\nتدريب المتخصصين، نقل الخبرات في مجال الترميم والآثار، ونشر الوعي الثقافي."},
+{q:"هل يضم المتحف منطقة خدمات وتسلية للزوار؟",kind:"yesno",short:"نعم",exp:"الإجابة الصحيحة بالتفصيل:\nنعم، يضم منطقة تجارية تشمل مطاعم، كافيتريات، ومتاجر هدايا تذكارية."},
+{q:"ما التقنيات الرئيسية المستخدمة لعرض وتوضيح القطع الأثرية بالمتحف؟",kind:"text",short:"الوسائط الرقمية الشاشات التفاعلية تقنيات الإرشاد الرقمي الحديثة.",exp:"الإجابة الصحيحة بالتفصيل:\nالوسائط الرقمية الشاشات التفاعلية تقنيات الإرشاد الرقمي الحديثة."},
+{q:"ما الدور الأساسي لمركز ترميم الآثار بالمتحف الكبير؟",kind:"text",short:"صيانة وترميم مختلف أنواع القطع الأثرية بأحدث الأساليب العلمية.",exp:"الإجابة الصحيحة بالتفصيل:\nصيانة وترميم مختلف أنواع القطع الأثرية بأحدث الأساليب العلمية."},
+{q:"ما الميزة الرئيسية لقاعة عرض مراكب الملك خوفو؟",kind:"text",short:"توفير بيئة متخصصة لحفظ وعرض مراكب الشمس بأعلى المعايير.",exp:"الإجابة الصحيحة بالتفصيل:\nتوفير بيئة متخصصة لحفظ وعرض مراكب الشمس بأعلى المعايير."},
+{q:"هل يهدف المتحف المصري الكبير إلى بيع أو تصدير أي قطع أثرية؟",kind:"yesno",short:"خطأ",exp:"الإجابة الصحيحة بالتفصيل:\nخطأ، يقتصر دوره على الحفاظ والتثقيف والتنشيط السياحي."},
+{q:"هل توفر قاعات العرض خدمات مجهزة لذوي الهمم؟",kind:"yesno",short:"صح",exp:"الإجابة الصحيحة بالتفصيل:\nصح، عبر ممرات خاصة ووسائل توضيحية وإرشادية تالئمهم."},
+{q:"ما الهدف من التشغيل التجريبي واستقبال الزوار تدريجيا بالمتحف؟",kind:"text",short:"اختبار جاهزية الأنظمة وقاعات العرض وتدريب فريق العمل.",exp:"الإجابة الصحيحة بالتفصيل:\nاختبار جاهزية الأنظمة وقاعات العرض وتدريب فريق العمل."},
+{q:"هل المتحف مخصص لعرض آثار العصر الفرعوني فقط؟",kind:"yesno",short:"خطأ",exp:"الإجابة الصحيحة بالتفصيل:\nخطأ، يضم آثارا تغطي آالف السنين من تاريخ مصر القديمة وصوال للعصور اليونانية والرومانية."},
+{q:"هل يساهم المتحف المصري الكبير في زيادة متوسط مدة إقامة السائح في مصر؟",kind:"yesno",short:"صح",exp:"الإجابة الصحيحة بالتفصيل:\nصح، من خالل تقديم تجربة سياحية وثقافية متكاملة."},
+{q:"ما هو النطاق الجغرافي المستهدف للندوات والمؤتمرات الدولية بالمتحف؟",kind:"text",short:"استضافة الباحثين والخبراء الأثريين من جميع أنحاء العالم.",exp:"الإجابة الصحيحة بالتفصيل:\nاستضافة الباحثين والخبراء الأثريين من جميع أنحاء العالم."},
+{q:"ما هي شهادة LEED التي حصل عليها المتحف المصري الكبير؟",kind:"text",short:"شهادة دولية لالستدامة البيئية والمباني الخضراء.",exp:"الإجابة الصحيحة بالتفصيل:\nشهادة دولية لالستدامة البيئية والمباني الخضراء."},
+{q:"ما الهدف من إنشاء متحف لألطفال داخل المتحف المصري الكبير؟",kind:"text",short:"نشر الوعي الأثري والحضاري وتبسيط التاريخ لألجيال الجديدة.",exp:"الإجابة الصحيحة بالتفصيل:\nنشر الوعي الأثري والحضاري وتبسيط التاريخ لألجيال الجديدة."},
+{q:"هل يضم المتحف قاعات مخصصة لعقد المؤتمرات والفعاليات الدولية؟",kind:"yesno",short:"صح",exp:"الإجابة الصحيحة بالتفصيل:\nصح، يضم مركز مؤتمرات دولي مجهز بأحدث التقنيات."},
+{q:"ما الغرض من المتاجر والمطاعم الموجودة بالمنطقة التجارية في المتحف؟",kind:"text",short:"تقديم خدمات ترفيهية وتسهيالت للزوار لشراء الهدايا التذكارية.",exp:"الإجابة الصحيحة بالتفصيل:\nتقديم خدمات ترفيهية وتسهيالت للزوار لشراء الهدايا التذكارية."},
+{q:"كيف تعرض القطع الأثرية داخل قاعات العرض الرئيسية؟",kind:"text",short:"وفق تسلسل زمني يوضح تطور الحضارة المصرية القديمة.",exp:"الإجابة الصحيحة بالتفصيل:\nوفق تسلسل زمني يوضح تطور الحضارة المصرية القديمة."},
+{q:"ما هي أبرز الفئات المستفيدة من الورش والندوات العلمية بالمتحف؟",kind:"text",short:"الباحثون والطالب والمهتمون بآثار وتاريخ مصر القديمة.",exp:"الإجابة الصحيحة بالتفصيل:\nالباحثون والطالب والمهتمون بآثار وتاريخ مصر القديمة."},
+{q:"هل يربط المتحف بين الأصالة والتكنولوجيا الحديثة؟",kind:"yesno",short:"صح",exp:"الإجابة الصحيحة بالتفصيل:\nصح، من خالل الجمع بين أصل القطع الأثرية وأحدث أساليب العرض الرقمية والتفاعلية."},
+{q:"ما أهمية وجود معامل ترميم الآثار داخل المتحف؟",kind:"text",short:"صيانة وتأمين القطع الأثرية المستخرجة وتجهيزها للعرض بأعلى المعايير العالمية.",exp:"الإجابة الصحيحة بالتفصيل:\nصيانة وتأمين القطع الأثرية المستخرجة وتجهيزها للعرض بأعلى المعايير العالمية."},
+{q:"ما هي النتيجة المتوقعة من إنشاء المتحف المصري الكبير بالنسبة للسياحة؟",kind:"text",short:"زيادة الحركة السياحية وتنشيط الاقتصاد وتمديد مدة إقامة السائحين.",exp:"الإجابة الصحيحة بالتفصيل:\nزيادة الحركة السياحية وتنشيط الاقتصاد وتمديد مدة إقامة السائحين."},
+{q:"ما المسافة التقريبية بين المتحف وأهرامات الجيزة؟",kind:"numeric",short:"حوالي 2 كم.",exp:"الإجابة الصحيحة بالتفصيل:\nحوالي 2 كم."},
+{q:"ما هي المواد المستخدمة في تصنيع تمثال الملك رمسيس الثاني بالبهو؟",kind:"text",short:"الجرانيت الوردي.",exp:"الإجابة الصحيحة بالتفصيل:\nالجرانيت الوردي."},
+{q:"ما الرؤية الاستراتيجية الوطنية التي يدعمها مشروع المتحف الكبير؟",kind:"numeric",short:"رؤية مصر .2030",exp:"الإجابة الصحيحة بالتفصيل:\nرؤية مصر .2030"},
+{q:"هل يتضمن المتحف مرافق مخصصة لألطفال؟",kind:"yesno",short:"نعم",exp:"الإجابة الصحيحة بالتفصيل:\nنعم، يضم متحفا مخصصا لألطفال لنشر الوعي بالحضارة المصرية."},
+{q:"ما النظام المتبع في إضاءة وتكييف قاعات العرض؟",kind:"text",short:"أنظمة ذكية خضراء لترشيد الطاقة والمياه.",exp:"الإجابة الصحيحة بالتفصيل:\nأنظمة ذكية خضراء لترشيد الطاقة والمياه."},
+{q:"هل يقتصر دور المتحف على الجانب السياحي والتجاري فقط؟",kind:"yesno",short:"خطأ",exp:"الإجابة الصحيحة بالتفصيل:\nخطأ، يركز على البحث العلمي، التعليم، الترميم، والتوعية."},
+{q:"ما الفئة الأكثر استفادة من المعامل والمراكز العلمية بالمتحف؟",kind:"text",short:"الباحثون والرمامون والآثاريون والطالب.",exp:"الإجابة الصحيحة بالتفصيل:\nالباحثون والرمامون والآثاريون والطالب."},
+{q:"ما الميزة المعمارية المميزة للدرج العظيم؟",kind:"numeric",short:"ارتفاعه الذي يعادل 6 طوابق وإطاللته المباشرة على أهرامات الجيزة.",exp:"الإجابة الصحيحة بالتفصيل:\nارتفاعه الذي يعادل 6 طوابق وإطاللته المباشرة على أهرامات الجيزة."},
+{q:"ما الهدف من إقامة المعارض والندوات الأثرية بالمتحف؟",kind:"text",short:"نشر الثقافة الأثرية، تعزيز الهوية المصرية، والترويج للحضارة عالميا.",exp:"الإجابة الصحيحة بالتفصيل:\nنشر الثقافة الأثرية، تعزيز الهوية المصرية، والترويج للحضارة عالميا."},
+{q:"هل حصل المتحف المصري الكبير على جوائز معمارية وبيئية؟",kind:"yesno",short:"نعم",exp:"الإجابة الصحيحة بالتفصيل:\nنعم، بسبب تصميمه المعماري المميز وحصوله على شهادة LEED لالستدامة."},
+{q:"هل يعرض القناع الذهبي للملك توت عنخ آمون في المتحف المصري الكبير؟",kind:"yesno",short:"نعم",exp:"الإجابة الصحيحة بالتفصيل:\nنعم، ضمن مجموعة مقتنياته الكاملة."},
+{q:"ما الغرض من إنشاء منطقة ترفيهية وتجارية بملحقات المتحف؟",kind:"text",short:"تقديم خدمات متكاملة للزائرين ودعم االستثمار الثقافي.",exp:"الإجابة الصحيحة بالتفصيل:\nتقديم خدمات متكاملة للزائرين ودعم االستثمار الثقافي."},
+{q:"هل يضم المتحف قاعات خاصة بالمؤتمرات الدولية؟",kind:"yesno",short:"نعم",exp:"الإجابة الصحيحة بالتفصيل:\nنعم، يضم مركز مؤتمرات مجهز بأحدث تقنيات الصوت والصورة."},
+{q:"ما المزيج الذي يعتمد عليه أسلوب العرض المتحفي الحديث؟",kind:"text",short:"الأصالة التاريخية للقطع الأثرية مع الوسائط الرقمية والتفاعلية.",exp:"الإجابة الصحيحة بالتفصيل:\nالأصالة التاريخية للقطع الأثرية مع الوسائط الرقمية والتفاعلية."},
+{q:"هل جميع مقتنيات الملك توت عنخ آمون كانت معروضة سلفا في مكان واحد؟",kind:"yesno",short:"خطأ",exp:"الإجابة الصحيحة بالتفصيل:\nخطأ، تعرض كاملة وألول مرة في مكان واحد داخل المتحف الكبير."},
+{q:"ما أثر إنشاء المتحف على القطاع السياحي في مصر؟",kind:"text",short:"زيادة أعداد السائحين وتمديد مدة إقامتهم وتنشيط السياحة الثقافية.",exp:"الإجابة الصحيحة بالتفصيل:\nزيادة أعداد السائحين وتمديد مدة إقامتهم وتنشيط السياحة الثقافية."},
+{q:"ما هو الهدف الشامل إلنشاء المتحف المصري الكبير؟",kind:"text",short:"الحفاظ على التراث الحضاري الإنساني وإبراز عظمة الحضارة المصرية القديمة بأحدث التقنيات العالمية.",exp:"الإجابة الصحيحة بالتفصيل:\nالحفاظ على التراث الحضاري الإنساني وإبراز عظمة الحضارة المصرية القديمة بأحدث التقنيات العالمية."}
+];
+
+/* ============ منطق التطبيق ============ */
+const QUESTION_TIME = 30;
+
+function seededShuffle(arr, seed){
+  const a = arr.slice();
+  let s = seed;
+  for(let i=a.length-1;i>0;i--){
+    s = (s*9301+49297)%233280;
+    const j = Math.floor((s/233280)*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+const shuffledBank = seededShuffle(BANK, 77);
+// نقسم 95 سؤال (بعد حذف المكرر) على 3 اختبارات: 32 + 32 + 31
+const sizes = [32, 32, 31];
+const EXAMS = [];
+let cursor = 0;
+for(const sz of sizes){
+  EXAMS.push(shuffledBank.slice(cursor, cursor+sz));
+  cursor += sz;
+}
+
+const examGrid = document.getElementById('exam-grid');
+EXAMS.forEach((exam, idx)=>{
+  const div = document.createElement('div');
+  div.className = 'exam-card';
+  div.innerHTML = `
+    <div class="num">${idx+1}</div>
+    <h3>الاختبار رقم ${idx+1}</h3>
+    <p>أسئلة معلومات عامة - المتحف المصري الكبير</p>
+    <div class="meta"><span>${exam.length} سؤال</span><span>30 ثانية / سؤال</span><span>شرح تفصيلي</span></div>
+    <button class="btn btn-gold" style="margin-top:14px;width:100%;justify-content:center;" onclick="event.stopPropagation();attemptStartExam(${idx})">🚀 ابدأ الاختبار</button>
+  `;
+  examGrid.appendChild(div);
+});
+
+let state = null;
+
+/* ============ تصنيف دقيق لطبيعة الإجابات الرقمية ============
+   بدل ما نخلط أي رقمين مع بعض (زي سنة مع وزن)، بنحدد نوع الوحدة
+   (سنة / وزن / ارتفاع / مسافة / مساحة / طوابق / قاعات / قطع أثرية)
+   وبنجيب اختيارات خاطئة من نفس النوع بس. */
+function classifyUnit(short){
+  if(!short) return 'generic';
+  if(short.includes('عام')) return 'year';
+  if(short.includes('طنا')) return 'weight';
+  if(short.includes('متر مربع') || short.includes('فدان')) return 'area';
+  if(short.includes('مترا')) return 'height';
+  if(short.includes('كم من') || short.includes(' كم.') || short.includes(' كم،') || /\sكم$/.test(short.trim())) return 'distance';
+  if(short.includes('طوابق')) return 'floors';
+  if(short.includes('قاعة') || short.includes('قاعات')) return 'halls';
+  if(short.includes('قطعة') || short.includes('قطع أثرية') || short.includes('ألف قطعة')) return 'pieces';
+  return 'generic';
+}
+
+function extractFirstNumber(str){
+  const m = str.match(/\d+(?:[.,]\d+)?/);
+  return m ? { value: parseFloat(m[0].replace(',','.')), raw: m[0], index: m.index } : null;
+}
+
+// يولّد اختيار خطأ بنفس صياغة الإجابة الصحيحة لكن برقم مختلف قريب ومنطقي
+function generateNumericVariant(short, seedOffset){
+  const found = extractFirstNumber(short);
+  if(!found) return null;
+  const base = found.value;
+  const deltaSteps = [-2,-1,1,2,3,-3,4,-4];
+  const stepPercent = Math.max(1, Math.round(base * 0.18));
+  const idx = seedOffset % deltaSteps.length;
+  let newVal = Math.round(base + deltaSteps[idx]*Math.max(1, Math.round(stepPercent/2)));
+  if(newVal <= 0) newVal = base + Math.abs(deltaSteps[idx]) + 1;
+  if(newVal === base) newVal = base + 1;
+  return short.slice(0, found.index) + String(newVal) + short.slice(found.index + found.raw.length);
+}
+
+function pickDistractors(question){
+  if(question.kind === 'yesno'){
+    if(question.short === 'خطأ') return ['صح'];
+    if(question.short === 'صح') return ['خطأ'];
+    if(question.short === 'نعم') return ['لا'];
+    return ['غير ذلك'];
+  }
+
+  if(question.kind === 'numeric'){
+    const cat = classifyUnit(question.short);
+    const samePool = shuffledBank.filter(it =>
+      it.kind === 'numeric' && it.short && it.short !== question.short && classifyUnit(it.short) === cat
+    );
+    const shuffledSame = seededShuffle(samePool, question.short.length*13);
+    const out = [];
+    const seen = new Set([question.short]);
+    for(const it of shuffledSame){
+      if(out.length>=3) break;
+      if(seen.has(it.short)) continue;
+      seen.add(it.short);
+      out.push(it.short);
+    }
+    // لو مفيش اختيارات كفاية من نفس نوع الوحدة، نولّد اختيارات رقمية بديلة بنفس الصياغة
+    let attempt = 0;
+    while(out.length<3 && attempt<12){
+      const variant = generateNumericVariant(question.short, attempt);
+      attempt++;
+      if(!variant || seen.has(variant)) continue;
+      seen.add(variant);
+      out.push(variant);
+    }
+    return out;
+  }
+
+  // kind: text — نجمع اختيارات من إجابات نصية حقيقية أخرى في البنك (غير فارغة)
+  const pool = shuffledBank.filter(it => it.kind === 'text' && it.short && it.short.trim() !== '' && it.short !== question.short);
+  const shuffled = seededShuffle(pool, question.short.length*13);
+  const out = [];
+  const seen = new Set([question.short]);
+  for(const it of shuffled){
+    if(out.length>=3) break;
+    if(seen.has(it.short)) continue;
+    seen.add(it.short);
+    out.push(it.short);
+  }
+  return out;
+}
+
+function startExam(examIndex){
+  state = { examIndex, questions: EXAMS[examIndex], current: 0, score: 0, answers: [], timer: null, timeLeft: QUESTION_TIME, locked: false };
+  show('screen-exam');
+  document.getElementById('exam-title-pill').textContent = 'الاختبار رقم ' + (examIndex+1);
+  renderQuestion();
+}
+
+function show(id){
+  document.getElementById('screen-home').classList.add('hidden');
+  document.getElementById('screen-exam').classList.add('hidden');
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function goHome(confirmLeave){
+  const inExam = document.getElementById('screen-exam').classList.contains('hidden') === false;
+  if(confirmLeave && state && inExam){
+    showConfirmModal();
+    return;
+  }
+  clearInterval(state && state.timer);
+  state = null;
+  show('screen-home');
+}
+
+function reallyGoHome(){
+  hideConfirmModal();
+  clearInterval(state && state.timer);
+  state = null;
+  show('screen-home');
+}
+
+function showConfirmModal(){
+  document.getElementById('confirm-modal').classList.remove('hidden');
+}
+function hideConfirmModal(){
+  document.getElementById('confirm-modal').classList.add('hidden');
+}
+
+function renderQuestion(){
+  clearInterval(state.timer);
+  state.timeLeft = QUESTION_TIME;
+  state.locked = false;
+
+  const q = state.questions[state.current];
+  document.getElementById('qnum').textContent = `السؤال ${state.current+1} من ${state.questions.length}`;
+  document.getElementById('qtext').textContent = q.q;
+  document.getElementById('progress-fill').style.width = ((state.current)/state.questions.length*100)+'%';
+
+  const distractors = pickDistractors(q);
+  const options = seededShuffle([q.short, ...distractors], state.current*3+11);
+
+  const optsDiv = document.getElementById('options');
+  optsDiv.innerHTML = '';
+  options.forEach(opt=>{
+    const b = document.createElement('div');
+    b.className = 'opt';
+    b.textContent = opt;
+    b.onclick = ()=>selectOption(opt);
+    optsDiv.appendChild(b);
+  });
+
+  const explainDiv = document.getElementById('explain');
+  explainDiv.classList.remove('show');
+  explainDiv.textContent = q.exp;
+
+  document.getElementById('next-btn').disabled = true;
+  document.getElementById('next-btn').textContent = state.current === state.questions.length-1 ? 'عرض النتيجة 🏁' : 'التالي ⬅';
+
+  startTimer();
+}
+
+function startTimer(){
+  const timerEl = document.getElementById('timer');
+  timerEl.textContent = state.timeLeft;
+  timerEl.classList.remove('warn');
+  state.timer = setInterval(()=>{
+    state.timeLeft--;
+    timerEl.textContent = state.timeLeft;
+    if(state.timeLeft<=10) timerEl.classList.add('warn');
+    if(state.timeLeft<=0){
+      clearInterval(state.timer);
+      if(!state.locked) lockAnswer(null);
+    }
+  },1000);
+}
+
+function selectOption(opt){
+  if(state.locked) return;
+  lockAnswer(opt);
+}
+
+function lockAnswer(chosen){
+  state.locked = true;
+  clearInterval(state.timer);
+  const q = state.questions[state.current];
+  const correct = q.short;
+  const isCorrect = chosen === correct;
+  if(isCorrect) state.score++;
+  state.answers.push({q: q.q, chosen: chosen, correct: correct, isCorrect, exp: q.exp});
+
+  const opts = document.querySelectorAll('#options .opt');
+  opts.forEach(o=>{
+    o.classList.add('disabled');
+    if(o.textContent === correct) o.classList.add('correct');
+    else if(o.textContent === chosen) o.classList.add('wrong');
+    if(o.textContent === chosen) o.classList.add('selected');
+  });
+  document.getElementById('next-btn').disabled = false;
+}
+
+function toggleExplain(){
+  document.getElementById('explain').classList.toggle('show');
+}
+
+function nextQuestion(){
+  if(!state.locked) return;
+  state.current++;
+  if(state.current >= state.questions.length){
+    finishExam();
+  } else {
+    renderQuestion();
+  }
+}
+
+function finishExam(){
+  show('screen-result');
+  document.getElementById('result-title-pill').textContent = 'نتيجة الاختبار رقم ' + (state.examIndex+1);
+  document.getElementById('score-num').textContent = state.score + ' / ' + state.questions.length;
+  const pct = Math.round(state.score/state.questions.length*100);
+  let msg = '';
+  if(pct>=85) msg='أداء ممتاز 🌟 استمر بنفس القوة';
+  else if(pct>=65) msg='أداء جيد جداً 👏 راجع نقاط الضعف وكرر المحاولة';
+  else msg='تحتاج لمزيد من المراجعة 💪 راجع الشرح التفصيلي لكل سؤال أخطأت فيه';
+  document.getElementById('score-sub').textContent = `نسبة النجاح: ${pct}% — ${msg}`;
+
+  const list = document.getElementById('review-list');
+  list.innerHTML = '';
+  state.answers.forEach((a, i)=>{
+    const div = document.createElement('div');
+    div.className = 'review-item';
+    div.innerHTML = `
+      <span class="tag ${a.isCorrect?'ok':'no'}">${a.isCorrect?'إجابة صحيحة':'إجابة خاطئة'}</span>
+      <div><b>${i+1}. ${a.q}</b></div>
+      <div class="qa-line">إجابتك: ${a.chosen ? a.chosen : '(لم تتم الإجابة في الوقت المحدد)'}</div>
+      <div class="qa-line">الإجابة الصحيحة: <b>${a.correct}</b></div>
+      <div class="rexp">${a.exp}</div>
+    `;
+    list.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
